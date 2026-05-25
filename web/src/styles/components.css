@@ -1,0 +1,63 @@
+/* TaskList */
+.task-list { list-style: none; padding: 0; margin: 0; }
+.task-list__item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+.task-list__item--done .task-list__title { text-decoration: line-through; color: var(--color-muted); }
+.task-list__label {
+  font-size: 11px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  padding: 2px 8px;
+}
+.task-list__due { margin-left: auto; font-size: 12px; color: var(--color-muted); }
+
+/* ProjectCard */
+.project-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.15s;
+}
+.project-card:hover { box-shadow: 0 4px 12px rgb(0 0 0 / 0.1); }
+.project-card__name { margin: 0 0 4px; font-size: 16px; }
+.project-card__desc { margin: 0; color: var(--color-muted); font-size: 14px; }
+
+/* LoginForm */
+.login-form {
+  max-width: 360px;
+  margin: 80px auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+.login-form__title { margin: 0 0 24px; }
+.login-form__label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; font-size: 14px; }
+.login-form__input {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+.login-form__btn {
+  width: 100%;
+  padding: 10px;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 15px;
+}
+.login-form__btn:hover:not(:disabled) { background: var(--color-primary-hover); }
+.login-form__error { color: var(--color-error); font-size: 13px; margin-bottom: 12px; }

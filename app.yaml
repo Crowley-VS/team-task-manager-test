@@ -1,0 +1,19 @@
+server:
+  port: 8080
+  read_timeout: 30s
+  write_timeout: 30s
+
+database:
+  max_open_conns: 25
+  max_idle_conns: 5
+  conn_max_lifetime: 5m
+
+jwt:
+  ttl: 24h
+
+oauth:
+  providers:
+    github:
+      token_url: https://github.com/login/oauth/access_token
+      userinfo_url: https://api.github.com/user
+      redirect_uri: http://localhost:8080/auth/github/callback
