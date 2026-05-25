@@ -46,3 +46,14 @@ Create a task.
 
 ### PATCH /tasks
 Update task fields (status, priority, labels).
+
+## Comments
+
+### GET /comments?task_id=<id>
+List comments on a task.
+
+### POST /comments
+Post a comment.
+```json
+{ "task_id": "...", "body": "Looks good to me." }
+```

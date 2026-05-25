@@ -71,3 +71,17 @@ func (s *InMemorySessionStore) DeleteByUser(_ context.Context, userID string) er
 	}
 	return nil
 }
+
+// InviteValidator checks if an invite token is valid and unexpired.
+type InviteValidator struct {
+	store SessionStore
+}
+
+func NewInviteValidator(store SessionStore) *InviteValidator {
+	return &InviteValidator{store: store}
+}
+
+func (v *InviteValidator) Validate(ctx context.Context, token string) error {
+	_, err := v.store.Get(ctx, token)
+	return err
+}
